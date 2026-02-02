@@ -1,0 +1,1018 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Azure Intelligence Platform</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- React CDN -->
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        :root {
+            --bg-void: #0a0b0d;
+            --bg-primary: #0f1114;
+            --bg-elevated: #15171c;
+            --bg-card: #1a1d24;
+            --bg-card-hover: #1e222a;
+            --border-subtle: rgba(255, 255, 255, 0.06);
+            --border-accent: rgba(0, 180, 216, 0.3);
+            --text-primary: #f0f2f5;
+            --text-secondary: #8b919a;
+            --text-muted: #5a6069;
+            --azure-cyan: #00b4d8;
+            --azure-blue: #0077b6;
+            --azure-deep: #023e8a;
+            --success: #10b981;
+            --success-glow: rgba(16, 185, 129, 0.15);
+            --warning: #f59e0b;
+            --warning-glow: rgba(245, 158, 11, 0.15);
+            --danger: #ef4444;
+            --danger-glow: rgba(239, 68, 68, 0.15);
+            --info: #00b4d8;
+            --info-glow: rgba(0, 180, 216, 0.15);
+            --gradient-azure: linear-gradient(135deg, #00b4d8 0%, #0077b6 50%, #023e8a 100%);
+            --gradient-card: linear-gradient(180deg, rgba(255,255,255,0.03) 0%, transparent 100%);
+            --shadow-sm: 0 1px 2px rgba(0,0,0,0.4);
+            --shadow-md: 0 4px 12px rgba(0,0,0,0.5);
+            --shadow-lg: 0 8px 32px rgba(0,0,0,0.6);
+            --shadow-glow: 0 0 40px rgba(0, 180, 216, 0.2);
+            --space-xs: 4px;
+            --space-sm: 8px;
+            --space-md: 16px;
+            --space-lg: 24px;
+            --space-xl: 32px;
+            --radius-sm: 6px;
+            --radius-md: 10px;
+            --radius-lg: 16px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: var(--bg-void);
+            color: var(--text-primary);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .bg-grid {
+            position: fixed;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(0, 180, 216, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 180, 216, 0.03) 1px, transparent 1px);
+            background-size: 60px 60px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .bg-glow {
+            position: fixed;
+            top: -200px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 1000px;
+            height: 600px;
+            background: radial-gradient(ellipse, rgba(0, 180, 216, 0.08) 0%, transparent 70%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .app {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 280px;
+            background: var(--bg-primary);
+            border-right: 1px solid var(--border-subtle);
+            padding: var(--space-lg);
+            display: flex;
+            flex-direction: column;
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: var(--space-md);
+            padding-bottom: var(--space-lg);
+            border-bottom: 1px solid var(--border-subtle);
+            margin-bottom: var(--space-lg);
+        }
+
+        .logo-icon {
+            width: 44px;
+            height: 44px;
+            background: var(--gradient-azure);
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--shadow-glow);
+            color: white;
+        }
+
+        .logo-text {
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .logo-text span { color: var(--azure-cyan); }
+
+        .nav-section { margin-bottom: var(--space-xl); }
+
+        .nav-label {
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--text-muted);
+            margin-bottom: var(--space-sm);
+            padding-left: var(--space-sm);
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: var(--space-md);
+            padding: var(--space-md);
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            color: var(--text-secondary);
+            position: relative;
+        }
+
+        .nav-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 3px;
+            height: 0;
+            background: var(--azure-cyan);
+            border-radius: 0 2px 2px 0;
+            transition: height 0.2s ease;
+        }
+
+        .nav-item:hover {
+            background: var(--bg-elevated);
+            color: var(--text-primary);
+        }
+
+        .nav-item.active {
+            background: rgba(0, 180, 216, 0.1);
+            color: var(--azure-cyan);
+        }
+
+        .nav-item.active::before { height: 24px; }
+
+        .nav-item span { font-weight: 500; font-size: 0.95rem; }
+
+        .connection-status {
+            margin-top: auto;
+            padding: var(--space-md);
+            background: var(--bg-elevated);
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-subtle);
+        }
+
+        .status-row {
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+            font-size: 0.85rem;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--success);
+            box-shadow: 0 0 12px var(--success);
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .animate-spin { animation: spin 1s linear infinite; }
+
+        /* Main */
+        .main {
+            flex: 1;
+            margin-left: 280px;
+            padding: var(--space-xl);
+            min-height: 100vh;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--space-xl);
+        }
+
+        .header-title h1 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin-bottom: var(--space-xs);
+        }
+
+        .header-title p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        .header-actions { display: flex; gap: var(--space-md); }
+
+        .btn {
+            padding: var(--space-md) var(--space-lg);
+            border-radius: var(--radius-md);
+            font-family: inherit;
+            font-weight: 500;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+            border: none;
+        }
+
+        .btn-primary {
+            background: var(--gradient-azure);
+            color: white;
+            box-shadow: var(--shadow-md), var(--shadow-glow);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg), 0 0 60px rgba(0, 180, 216, 0.3);
+        }
+
+        .btn-secondary {
+            background: var(--bg-elevated);
+            color: var(--text-primary);
+            border: 1px solid var(--border-subtle);
+        }
+
+        .btn-secondary:hover {
+            background: var(--bg-card);
+            border-color: var(--border-accent);
+        }
+
+        .btn-sm { padding: 8px 12px; font-size: 0.8rem; }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: var(--space-lg);
+            margin-bottom: var(--space-xl);
+        }
+
+        .stat-card {
+            background: var(--bg-card);
+            background-image: var(--gradient-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-lg);
+            padding: var(--space-lg);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            animation: slideIn 0.4s ease-out backwards;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--gradient-azure);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .stat-card:hover {
+            border-color: var(--border-accent);
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .stat-card:hover::before { opacity: 1; }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .stat-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: var(--space-md);
+        }
+
+        .stat-icon.pipelines { background: var(--info-glow); color: var(--info); }
+        .stat-icon.secrets { background: var(--warning-glow); color: var(--warning); }
+        .stat-icon.success { background: var(--success-glow); color: var(--success); }
+        .stat-icon.alerts { background: var(--danger-glow); color: var(--danger); }
+
+        .stat-value {
+            font-size: 2.25rem;
+            font-weight: 700;
+            font-family: 'JetBrains Mono', monospace;
+            margin-bottom: var(--space-xs);
+        }
+
+        .stat-label { font-size: 0.9rem; color: var(--text-secondary); }
+
+        .stat-trend {
+            position: absolute;
+            top: var(--space-lg);
+            right: var(--space-lg);
+            font-size: 0.8rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: var(--space-xs);
+        }
+
+        .stat-trend.up { color: var(--success); }
+        .stat-trend.down { color: var(--danger); }
+        .stat-trend.warning { color: var(--warning); }
+
+        /* Dashboard Grid */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: var(--space-lg);
+        }
+
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            animation: slideIn 0.4s ease-out backwards;
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: var(--space-lg);
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .card-title {
+            font-weight: 600;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+            color: var(--azure-cyan);
+        }
+
+        .card-body { padding: var(--space-lg); }
+
+        /* Pipeline Table */
+        .pipeline-row {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr auto;
+            gap: var(--space-md);
+            padding: var(--space-md);
+            border-radius: var(--radius-md);
+            align-items: center;
+            transition: background 0.2s ease;
+        }
+
+        .pipeline-row:hover:not(.header) { background: var(--bg-elevated); }
+
+        .pipeline-row.header {
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-muted);
+            border-bottom: 1px solid var(--border-subtle);
+            margin-bottom: var(--space-sm);
+        }
+
+        .pipeline-name {
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+            color: var(--azure-cyan);
+        }
+
+        .pipeline-name span {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--text-primary);
+        }
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-xs);
+            padding: var(--space-xs) var(--space-sm);
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .status-badge.success { background: var(--success-glow); color: var(--success); }
+        .status-badge.failed { background: var(--danger-glow); color: var(--danger); }
+        .status-badge.running { background: var(--info-glow); color: var(--info); }
+        .status-badge.queued { background: var(--warning-glow); color: var(--warning); }
+
+        .status-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: currentColor;
+        }
+
+        .status-badge.running .status-dot { animation: pulse 1s ease-in-out infinite; }
+
+        .time-stamp, .duration {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        .action-btn {
+            width: 32px;
+            height: 32px;
+            border-radius: var(--radius-sm);
+            background: transparent;
+            border: 1px solid var(--border-subtle);
+            color: var(--text-secondary);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+        }
+
+        .action-btn:hover {
+            background: var(--bg-elevated);
+            border-color: var(--azure-cyan);
+            color: var(--azure-cyan);
+        }
+
+        /* Activity Feed */
+        .activity-feed { display: flex; flex-direction: column; gap: var(--space-md); }
+
+        .activity-item {
+            display: flex;
+            gap: var(--space-md);
+            padding: var(--space-md);
+            border-radius: var(--radius-md);
+            background: var(--bg-elevated);
+            transition: all 0.2s ease;
+        }
+
+        .activity-item:hover { background: var(--bg-card-hover); }
+
+        .activity-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .activity-icon.success { background: var(--success-glow); color: var(--success); }
+        .activity-icon.error { background: var(--danger-glow); color: var(--danger); }
+        .activity-icon.warning { background: var(--warning-glow); color: var(--warning); }
+        .activity-icon.info { background: var(--info-glow); color: var(--info); }
+
+        .activity-content { flex: 1; }
+        .activity-title { font-weight: 500; font-size: 0.9rem; margin-bottom: var(--space-xs); }
+        .activity-meta { font-size: 0.8rem; color: var(--text-muted); font-family: 'JetBrains Mono', monospace; }
+
+        /* Full Width */
+        .full-width { grid-column: 1 / -1; margin-top: var(--space-lg); }
+
+        /* Terraform */
+        .terraform-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-md); }
+
+        .terraform-card {
+            padding: var(--space-lg);
+            background: var(--bg-elevated);
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-subtle);
+            transition: all 0.2s ease;
+        }
+
+        .terraform-card:hover { border-color: var(--border-accent); }
+
+        .terraform-header {
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+            margin-bottom: var(--space-md);
+            font-weight: 500;
+        }
+
+        .terraform-header.create { color: var(--success); }
+        .terraform-header.update { color: var(--warning); }
+        .terraform-header.delete { color: var(--danger); }
+
+        .terraform-count {
+            font-size: 2rem;
+            font-weight: 700;
+            font-family: 'JetBrains Mono', monospace;
+            margin-bottom: var(--space-xs);
+        }
+
+        .terraform-count.success { color: var(--success); }
+        .terraform-count.warning { color: var(--warning); }
+        .terraform-count.danger { color: var(--danger); }
+
+        .terraform-label { font-size: 0.85rem; color: var(--text-secondary); }
+
+        .risk-indicator {
+            display: flex;
+            align-items: center;
+            gap: var(--space-md);
+            padding: var(--space-sm) var(--space-lg);
+            background: var(--bg-elevated);
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-subtle);
+        }
+
+        .risk-level {
+            padding: var(--space-xs) var(--space-sm);
+            border-radius: var(--radius-sm);
+            font-weight: 600;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .risk-level.low { background: var(--success-glow); color: var(--success); }
+        .risk-text { font-size: 0.85rem; color: var(--text-secondary); }
+
+        /* Secrets */
+        .secrets-list { display: flex; flex-direction: column; gap: var(--space-sm); }
+
+        .secret-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: var(--space-md);
+            background: var(--bg-elevated);
+            border-radius: var(--radius-md);
+            border-left: 3px solid transparent;
+            transition: all 0.2s ease;
+        }
+
+        .secret-item:hover { background: var(--bg-card-hover); }
+        .secret-item.healthy { border-left-color: var(--success); }
+        .secret-item.expiring { border-left-color: var(--warning); }
+
+        .secret-info { display: flex; align-items: center; gap: var(--space-md); }
+
+        .secret-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: var(--radius-sm);
+            background: var(--warning-glow);
+            color: var(--warning);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .secret-name {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .secret-usage { font-size: 0.8rem; color: var(--text-muted); }
+        .secret-status { font-size: 0.8rem; font-weight: 500; }
+        .secret-status.healthy { color: var(--success); }
+        .secret-status.expiring { color: var(--warning); }
+
+        /* Terminal */
+        .terminal {
+            background: #0d0f12;
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.85rem;
+        }
+
+        .terminal-header {
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+            padding: var(--space-sm) var(--space-md);
+            background: #151820;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .terminal-dot { width: 12px; height: 12px; border-radius: 50%; }
+        .terminal-dot.red { background: #ff5f56; }
+        .terminal-dot.yellow { background: #ffbd2e; }
+        .terminal-dot.green { background: #27c93f; }
+
+        .terminal-body { padding: var(--space-md); max-height: 200px; overflow-y: auto; }
+        .terminal-line { display: flex; margin-bottom: var(--space-xs); }
+        .terminal-prompt { color: var(--azure-cyan); margin-right: var(--space-sm); }
+        .terminal-text { color: var(--text-secondary); }
+        .terminal-text.success { color: var(--success); }
+        .terminal-text.error { color: var(--danger); }
+        .terminal-text.warning { color: var(--warning); }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: var(--bg-elevated); }
+        ::-webkit-scrollbar-thumb { background: var(--text-muted); border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--text-secondary); }
+
+        /* Responsive */
+        @media (max-width: 1400px) {
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
+            .dashboard-grid { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 900px) {
+            .sidebar { width: 80px; padding: var(--space-md); }
+            .logo-text, .nav-label, .nav-item span, .connection-status span { display: none; }
+            .main { margin-left: 80px; }
+            .stats-grid { grid-template-columns: 1fr; }
+            .terraform-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useEffect } = React;
+
+        // Icon component using Lucide
+        function Icon({ name, size = 20 }) {
+            const ref = React.useRef();
+            useEffect(() => {
+                if (ref.current && lucide[name]) {
+                    ref.current.innerHTML = '';
+                    const svg = lucide.createElement(lucide[name]);
+                    svg.setAttribute('width', size);
+                    svg.setAttribute('height', size);
+                    ref.current.appendChild(svg);
+                }
+            }, [name, size]);
+            return <span ref={ref} style={{ display: 'inline-flex' }} />;
+        }
+
+        // Sidebar Component
+        function Sidebar({ activeNav, setActiveNav }) {
+            const navSections = [
+                { label: 'Overview', items: [{ id: 'dashboard', icon: 'LayoutGrid', label: 'Dashboard' }] },
+                { label: 'Data Factory', items: [
+                    { id: 'pipelines', icon: 'Grid3x3', label: 'Pipelines' },
+                    { id: 'runs', icon: 'Activity', label: 'Pipeline Runs' },
+                    { id: 'dependencies', icon: 'CheckCircle2', label: 'Dependencies' }
+                ]},
+                { label: 'Security', items: [
+                    { id: 'keyvault', icon: 'Lock', label: 'Key Vault' },
+                    { id: 'secrets', icon: 'Shield', label: 'Secrets' }
+                ]},
+                { label: 'Infrastructure', items: [
+                    { id: 'terraform', icon: 'Layers', label: 'Terraform' },
+                    { id: 'drift', icon: 'Wrench', label: 'Drift Detection' }
+                ]},
+                { label: 'Intelligence', items: [
+                    { id: 'logs', icon: 'FileText', label: 'Logs' },
+                    { id: 'rca', icon: 'Settings', label: 'RCA Analysis' }
+                ]}
+            ];
+
+            return (
+                <aside className="sidebar">
+                    <div className="logo">
+                        <div className="logo-icon"><Icon name="Boxes" size={24} /></div>
+                        <div className="logo-text">Azure<span>Intel</span></div>
+                    </div>
+                    {navSections.map(section => (
+                        <nav key={section.label} className="nav-section">
+                            <div className="nav-label">{section.label}</div>
+                            {section.items.map(item => (
+                                <div key={item.id} className={`nav-item ${activeNav === item.id ? 'active' : ''}`}
+                                    onClick={() => setActiveNav(item.id)}>
+                                    <Icon name={item.icon} size={20} />
+                                    <span>{item.label}</span>
+                                </div>
+                            ))}
+                        </nav>
+                    ))}
+                    <div className="connection-status">
+                        <div className="status-row">
+                            <div className="status-dot" />
+                            <span>MCP Server Connected</span>
+                        </div>
+                    </div>
+                </aside>
+            );
+        }
+
+        // Header Component
+        function Header({ onRefresh, isRefreshing }) {
+            return (
+                <header className="header">
+                    <div className="header-title">
+                        <h1>Platform Overview</h1>
+                        <p>Real-time intelligence for your Azure infrastructure</p>
+                    </div>
+                    <div className="header-actions">
+                        <button className="btn btn-secondary" onClick={onRefresh}>
+                            <span className={isRefreshing ? 'animate-spin' : ''}><Icon name="RefreshCw" size={18} /></span>
+                            {isRefreshing ? 'Refreshing...' : 'Refresh'}
+                        </button>
+                        <button className="btn btn-primary">
+                            <Icon name="Play" size={18} />
+                            Trigger Pipeline
+                        </button>
+                    </div>
+                </header>
+            );
+        }
+
+        // Stats Grid Component
+        function StatsGrid() {
+            const stats = [
+                { id: 'pipelines', icon: 'Grid3x3', value: '12', label: 'Active Pipelines', trend: { dir: 'up', text: '+2 this week' }, iconClass: 'pipelines' },
+                { id: 'secrets', icon: 'Lock', value: '28', label: 'Managed Secrets', trend: { dir: 'warning', text: '3 expiring soon' }, iconClass: 'secrets' },
+                { id: 'success', icon: 'CheckCircle', value: '94.2%', label: 'Success Rate (7d)', trend: { dir: 'up', text: '+2.1%' }, iconClass: 'success' },
+                { id: 'alerts', icon: 'AlertTriangle', value: '3', label: 'Active Alerts', trend: { dir: 'down', text: '-5 from yesterday' }, iconClass: 'alerts' }
+            ];
+
+            return (
+                <div className="stats-grid">
+                    {stats.map((stat, i) => (
+                        <div key={stat.id} className="stat-card" style={{ animationDelay: `${i * 0.05}s` }}>
+                            <div className={`stat-icon ${stat.iconClass}`}><Icon name={stat.icon} size={24} /></div>
+                            <div className="stat-value">{stat.value}</div>
+                            <div className="stat-label">{stat.label}</div>
+                            <div className={`stat-trend ${stat.trend.dir}`}>
+                                {stat.trend.dir === 'up' && <Icon name="ChevronUp" size={12} />}
+                                {stat.trend.dir === 'down' && <Icon name="ChevronDown" size={12} />}
+                                {stat.trend.text}
+                            </div>
+                        </div>
+                    ))}
+                </div>
+            );
+        }
+
+        // Pipeline Runs Component
+        function PipelineRuns() {
+            const runs = [
+                { id: 1, name: 'PL_Copy_CSV_to_SQL', status: 'success', statusLabel: 'Succeeded', time: '2 min ago', duration: '1m 24s' },
+                { id: 2, name: 'PL_Transform_Sales', status: 'running', statusLabel: 'Running', time: '5 min ago', duration: '4m 52s' },
+                { id: 3, name: 'PL_Load_DWH', status: 'failed', statusLabel: 'Failed', time: '18 min ago', duration: '0m 47s' },
+                { id: 4, name: 'PL_Archive_Old_Data', status: 'success', statusLabel: 'Succeeded', time: '1h ago', duration: '12m 08s' },
+                { id: 5, name: 'PL_Daily_Snapshot', status: 'queued', statusLabel: 'Queued', time: 'Scheduled', duration: '--' }
+            ];
+
+            return (
+                <div className="card" style={{ animationDelay: '0.25s' }}>
+                    <div className="card-header">
+                        <div className="card-title"><Icon name="Activity" size={20} /> Recent Pipeline Runs</div>
+                        <button className="btn btn-secondary btn-sm">View All</button>
+                    </div>
+                    <div className="card-body">
+                        <div className="pipeline-row header">
+                            <div>Pipeline</div><div>Status</div><div>Started</div><div>Duration</div><div></div>
+                        </div>
+                        {runs.map(run => (
+                            <div key={run.id} className="pipeline-row">
+                                <div className="pipeline-name"><Icon name="Play" size={18} /><span>{run.name}</span></div>
+                                <div><span className={`status-badge ${run.status}`}><span className="status-dot" />{run.statusLabel}</span></div>
+                                <div className="time-stamp">{run.time}</div>
+                                <div className="duration">{run.duration}</div>
+                                <button className="action-btn"><Icon name="MoreHorizontal" size={16} /></button>
+                            </div>
+                        ))}
+                    </div>
+                </div>
+            );
+        }
+
+        // Activity Feed Component
+        function ActivityFeed() {
+            const activities = [
+                { id: 1, type: 'error', icon: 'XCircle', title: 'Pipeline PL_Load_DWH failed', meta: 'AkvServiceError: Secret not found' },
+                { id: 2, type: 'warning', icon: 'Lock', title: 'Secret expiring in 7 days', meta: 'sql-connection-string' },
+                { id: 3, type: 'success', icon: 'CheckCircle', title: 'Terraform plan approved', meta: '3 creates, 0 updates, 0 deletes' },
+                { id: 4, type: 'info', icon: 'Info', title: 'New pipeline created', meta: 'PL_ETL_Customer_360' }
+            ];
+
+            return (
+                <div className="card" style={{ animationDelay: '0.3s' }}>
+                    <div className="card-header">
+                        <div className="card-title"><Icon name="Bell" size={20} /> Activity Feed</div>
+                    </div>
+                    <div className="card-body">
+                        <div className="activity-feed">
+                            {activities.map(a => (
+                                <div key={a.id} className="activity-item">
+                                    <div className={`activity-icon ${a.type}`}><Icon name={a.icon} size={18} /></div>
+                                    <div className="activity-content">
+                                        <div className="activity-title">{a.title}</div>
+                                        <div className="activity-meta">{a.meta}</div>
+                                    </div>
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+                </div>
+            );
+        }
+
+        // Terraform Panel Component
+        function TerraformPanel() {
+            const changes = [
+                { id: 'create', icon: 'PlusCircle', label: 'Resources to Create', count: 3, desc: 'azurerm_storage_account, azurerm_key_vault, azurerm_log_analytics', color: 'success' },
+                { id: 'update', icon: 'Edit', label: 'Resources to Update', count: 0, desc: 'No resources will be modified', color: 'warning' },
+                { id: 'delete', icon: 'Trash2', label: 'Resources to Delete', count: 0, desc: 'No resources will be destroyed', color: 'danger' }
+            ];
+
+            return (
+                <div className="card full-width" style={{ animationDelay: '0.35s' }}>
+                    <div className="card-header">
+                        <div className="card-title"><Icon name="Layers" size={20} /> Terraform Plan Analysis</div>
+                        <div className="risk-indicator">
+                            <span className="risk-level low">Low Risk</span>
+                            <span className="risk-text">Only new resources will be created</span>
+                        </div>
+                    </div>
+                    <div className="card-body">
+                        <div className="terraform-grid">
+                            {changes.map(c => (
+                                <div key={c.id} className="terraform-card">
+                                    <div className={`terraform-header ${c.id}`}><Icon name={c.icon} size={20} /><span>{c.label}</span></div>
+                                    <div className={`terraform-count ${c.color}`}>{c.count}</div>
+                                    <div className="terraform-label">{c.desc}</div>
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+                </div>
+            );
+        }
+
+        // Secrets Panel Component
+        function SecretsPanel() {
+            const secrets = [
+                { id: 1, name: 'storage-account-key', usage: 'Used by 4 pipelines', status: 'healthy', statusLabel: 'Healthy' },
+                { id: 2, name: 'sql-connection-string', usage: 'Used by 6 pipelines', status: 'expiring', statusLabel: 'Expires in 7d' },
+                { id: 3, name: 'api-key-prod', usage: 'Used by 2 pipelines', status: 'healthy', statusLabel: 'Healthy' },
+                { id: 4, name: 'eventhub-connection', usage: 'Used by 3 pipelines', status: 'healthy', statusLabel: 'Healthy' }
+            ];
+
+            return (
+                <div className="card" style={{ animationDelay: '0.4s' }}>
+                    <div className="card-header">
+                        <div className="card-title"><Icon name="Lock" size={20} /> Key Vault Secrets</div>
+                        <button className="btn btn-secondary btn-sm">Validate All</button>
+                    </div>
+                    <div className="card-body">
+                        <div className="secrets-list">
+                            {secrets.map(s => (
+                                <div key={s.id} className={`secret-item ${s.status}`}>
+                                    <div className="secret-info">
+                                        <div className="secret-icon"><Icon name="Key" size={16} /></div>
+                                        <div>
+                                            <div className="secret-name">{s.name}</div>
+                                            <div className="secret-usage">{s.usage}</div>
+                                        </div>
+                                    </div>
+                                    <div className={`secret-status ${s.status}`}>{s.statusLabel}</div>
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+                </div>
+            );
+        }
+
+        // Terminal Component
+        function Terminal() {
+            const lines = [
+                { type: 'command', text: 'mcp get_pipeline_runs PL_Load_DWH' },
+                { type: 'error', text: "[ERROR] AkvServiceError: Secret 'dwh-password' not found" },
+                { type: 'warning', text: "[WARN] Linked service 'LS_AzureSQLDWH' failed to authenticate" },
+                { type: 'default', text: 'ActivityId: a1b2c3d4-e5f6-7890-abcd-ef1234567890' },
+                { type: 'command', text: 'mcp validate_keyvault_secret dwh-password' },
+                { type: 'error', text: "[NOT FOUND] Secret 'dwh-password' does not exist in Key Vault" },
+                { type: 'success', text: "RCA: Missing secret. Create 'dwh-password' in Key Vault." }
+            ];
+
+            return (
+                <div className="card" style={{ animationDelay: '0.45s' }}>
+                    <div className="card-header">
+                        <div className="card-title"><Icon name="Terminal" size={20} /> Error Analysis - PL_Load_DWH</div>
+                    </div>
+                    <div className="card-body" style={{ padding: 0 }}>
+                        <div className="terminal">
+                            <div className="terminal-header">
+                                <div className="terminal-dot red" />
+                                <div className="terminal-dot yellow" />
+                                <div className="terminal-dot green" />
+                            </div>
+                            <div className="terminal-body">
+                                {lines.map((line, i) => (
+                                    <div key={i} className="terminal-line">
+                                        {line.type === 'command' ? (
+                                            <><span className="terminal-prompt">$</span><span className="terminal-text">{line.text}</span></>
+                                        ) : (
+                                            <span className={`terminal-text ${line.type}`}>{line.text}</span>
+                                        )}
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            );
+        }
+
+        // Main App Component
+        function App() {
+            const [activeNav, setActiveNav] = useState('dashboard');
+            const [isRefreshing, setIsRefreshing] = useState(false);
+
+            const handleRefresh = () => {
+                setIsRefreshing(true);
+                setTimeout(() => setIsRefreshing(false), 1500);
+            };
+
+            return (
+                <>
+                    <div className="bg-grid" />
+                    <div className="bg-glow" />
+                    <div className="app">
+                        <Sidebar activeNav={activeNav} setActiveNav={setActiveNav} />
+                        <main className="main">
+                            <Header onRefresh={handleRefresh} isRefreshing={isRefreshing} />
+                            <StatsGrid />
+                            <div className="dashboard-grid">
+                                <PipelineRuns />
+                                <ActivityFeed />
+                                <TerraformPanel />
+                                <SecretsPanel />
+                                <Terminal />
+                            </div>
+                        </main>
+                    </div>
+                </>
+            );
+        }
+
+        ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+    </script>
+</body>
+</html>

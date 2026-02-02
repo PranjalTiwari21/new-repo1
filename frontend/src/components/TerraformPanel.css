@@ -1,0 +1,115 @@
+/* Full Width Section */
+.full-width {
+  grid-column: 1 / -1;
+  margin-top: var(--space-lg);
+}
+
+/* Terraform Grid */
+.terraform-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-md);
+}
+
+.terraform-card {
+  padding: var(--space-lg);
+  background: var(--bg-elevated);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  transition: all 0.2s ease;
+}
+
+.terraform-card:hover {
+  border-color: var(--border-accent);
+}
+
+.terraform-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-md);
+  font-weight: 500;
+}
+
+.terraform-header.create {
+  color: var(--success);
+}
+
+.terraform-header.update {
+  color: var(--warning);
+}
+
+.terraform-header.delete {
+  color: var(--danger);
+}
+
+.terraform-count {
+  font-size: 2rem;
+  font-weight: 700;
+  font-family: 'JetBrains Mono', monospace;
+  margin-bottom: var(--space-xs);
+}
+
+.terraform-count.success {
+  color: var(--success);
+}
+
+.terraform-count.warning {
+  color: var(--warning);
+}
+
+.terraform-count.danger {
+  color: var(--danger);
+}
+
+.terraform-label {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+/* Risk Indicator */
+.risk-indicator {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  padding: var(--space-sm) var(--space-lg);
+  background: var(--bg-elevated);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+}
+
+.risk-level {
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.risk-level.low {
+  background: var(--success-glow);
+  color: var(--success);
+}
+
+.risk-level.medium {
+  background: var(--warning-glow);
+  color: var(--warning);
+}
+
+.risk-level.high {
+  background: var(--danger-glow);
+  color: var(--danger);
+}
+
+.risk-text {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .terraform-grid {
+    grid-template-columns: 1fr;
+  }
+}

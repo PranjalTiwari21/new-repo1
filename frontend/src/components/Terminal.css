@@ -1,0 +1,67 @@
+/* Terminal/Log Viewer */
+.terminal {
+  background: #0d0f12;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.85rem;
+}
+
+.terminal-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-sm) var(--space-md);
+  background: #151820;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.terminal-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+
+.terminal-dot.red {
+  background: #ff5f56;
+}
+
+.terminal-dot.yellow {
+  background: #ffbd2e;
+}
+
+.terminal-dot.green {
+  background: #27c93f;
+}
+
+.terminal-body {
+  padding: var(--space-md);
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+.terminal-line {
+  display: flex;
+  margin-bottom: var(--space-xs);
+}
+
+.terminal-prompt {
+  color: var(--azure-cyan);
+  margin-right: var(--space-sm);
+}
+
+.terminal-text {
+  color: var(--text-secondary);
+}
+
+.terminal-text.success {
+  color: var(--success);
+}
+
+.terminal-text.error {
+  color: var(--danger);
+}
+
+.terminal-text.warning {
+  color: var(--warning);
+}

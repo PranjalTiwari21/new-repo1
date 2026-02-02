@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(yarn install)",
+      "Bash(bun install)",
+      "Bash(pnpm install:*)",
+      "Bash(NPM_CONFIG_CACHE=/home/lenovo/my-demo-project/frontend/npm_cache npm install:*)",
+      "Bash(sudo chown:*)",
+      "Bash(npm cache clean:*)",
+      "Bash(npm install)",
+      "Bash(xdg-open:*)",
+      "Bash(sensible-browser:*)"
+    ]
+  }
+}
