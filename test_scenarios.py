@@ -50,7 +50,7 @@ SCENARIO_TESTS = {
         "Show all secrets in Key Vault and which pipelines use them",
         "Generate a compliance report for secret usage"
     ]
-}
+}FF
 
 # Print test plan
 print("=" * 80)

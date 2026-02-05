@@ -14,10 +14,10 @@ from azure.core.exceptions import ClientAuthenticationError, ResourceNotFoundErr
 # ==========================================
 # ⚙️ CONFIGURATION
 # ==========================================
-SUBSCRIPTION_ID = "11db554d-ae99-4053-8a1a-b964316d1bc9"
-RESOURCE_GROUP = "ai-demo"
-FACTORY_NAME = "my-demo-adf123"
-KEY_VAULT_NAME = "kv-demo-user123"
+SUBSCRIPTION_ID = "b39e360d-3b40-4285-bc7d-11ef4344990d"
+RESOURCE_GROUP = "rg_techdemo_2026"
+FACTORY_NAME = "adf-demo-dev-adf"
+KEY_VAULT_NAME = "kv-demo-user123"  # TODO: Update if you have a Key Vault
 # ==========================================
 
 mcp = FastMCP("Azure Real-Time Agent")

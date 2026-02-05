@@ -1,0 +1,9 @@
+fastapi
+uvicorn
+openai
+mcp
+azure-identity
+azure-keyvault-secrets
+azure-mgmt-datafactory
+azure-core
+pydantic
